@@ -1,14 +1,12 @@
-# Model export
-
 ### Supported types
 
-Decima Workshop supports export of the following types:
+Decima Workshop can export the following types:
 
 |Game|Type|
 |---|---|
 |Death Stranding|<ul><li>`MeshResourceBase`</li><li>`ArtPartsDataResource`</li><li>`ArtPartsSubModelResource`</li><li>`ObjectCollection`</li></ul>|
 
-For data exchange, we use an in-house format called `DMF` (Decima Model Format) that has a counterpart add-on for [Blender](https://www.blender.org/), a free 3D computer graphics software tool.
+For data exchange, we use an in-house format called `DMF` (Decima Model Format) that has a counterpart addon for [Blender](https://www.blender.org/), a free 3D computer graphics software tool.
 
 ### Installing the addon
 
