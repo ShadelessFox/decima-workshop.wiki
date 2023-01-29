@@ -4,7 +4,7 @@ Decima Workshop can export the following types:
 
 |Game|Type|
 |---|---|
-|Death Stranding|<ul><li>`AnimatedStaticMeshResource`</li><li>`ArtPartsDataResource`</li><li>`ArtPartsSubModelResource`</li><li>`BlendedMeshResource`</li><li>`HairResource`</li><li>`LodMeshResource`</li><li>`MeshResourceBase`</li><li>`MultiMeshResource`</li><li>`ObjectCollection`</li><li>`RegularSkinnedMeshResourceBase`</li><li>`RegularSkinnedMeshResource`</li><li>`SkinnedMeshResource`</li><li>`StaticMeshResource`</li></ul>|
+|Death Stranding|<ul><li>`ArtPartsDataResource`</li><li>`ArtPartsSubModelResource`</li><li>`LodMeshResource`</li><li>`MultiMeshResource`</li><li>`ObjectCollection`</li><li>`RegularSkinnedMeshResource`</li><li>`StaticMeshResource`</li></ul>|
 
 For data exchange, we use an in-house format called `DMF` (Decima Model Format) that has a counterpart addon for [Blender](https://www.blender.org/), a free 3D computer graphics software tool.
 
