@@ -2,9 +2,25 @@
 
 Decima Workshop can export the following types:
 
-|Game|Type|
+|Death Stranding|Horizon Zero Dawn|
 |---|---|
-|Death Stranding|<ul><li>`ArtPartsDataResource`</li><li>`ArtPartsSubModelResource`</li><li>`LodMeshResource`</li><li>`MultiMeshResource`</li><li>`ObjectCollection`</li><li>`RegularSkinnedMeshResource`</li><li>`StaticMeshResource`</li></ul>|
+|<ul><li>`ArtPartsDataResource`<ul></ul></li><li>`MeshResourceBase`<ul><li>`AnimatedStaticMeshResource`</li><li>`BlendedMeshResource`</li><li>`HairResource`</li><li>`LodMeshResource`</li><li>`MultiMeshResource`</li><li>`RegularSkinnedMeshResourceBase`</li><li>`RegularSkinnedMeshResource`</li><li>`SkinnedMeshResource`</li><li>`StaticMeshResource`</li></ul></li><li>`ObjectCollection`<ul></ul></li><li>`StaticMeshResource`<ul><li>`AnimatedStaticMeshResource`</li></ul></li></ul>|<ul><li>`ControlledEntityResource`<ul><li>`CaptureAndHoldAreaResource`</li><li>`ExplosiveLocationResource`</li><li>`HumanoidResource`</li><li>`InteractiveEntityResource`</li><li>`MountableEntityResource`</li><li>`PlayAnimationObjectResource`</li><li>`SoldierResource`</li><li>`SpawnAreaResource`</li><li>`SwitchResource`</li><li>`TurretResource`</li><li>`ValveResource`</li></ul></li><li>`MeshResourceBase`<ul><li>`BlendedMeshResource`</li><li>`HairResource`</li><li>`InstancedMeshResource`</li><li>`LodMeshResource`</li><li>`MultiMeshResource`</li><li>`RegularSkinnedMeshResourceBase`</li><li>`RegularSkinnedMeshResource`</li><li>`SkinnedMeshResource`</li><li>`StaticMeshResource`</li></ul></li><li>`ObjectCollection`<ul></ul></li><li>`SkinnedModelResource`<ul></ul></li><li>`StaticMeshResource`<ul></ul></li><li>`StreamingTileResource`<ul></ul></li><li>`Terrain`<ul></ul></li><li>`TileBasedStreamingStrategyResource`<ul></ul></li></ul>|
+
+<!--
+Arrays.stream(ModelViewer.class.getDeclaredAnnotation(ValueViewerRegistration.class).value())
+    .filter(type -> IOUtils.indexOf(type.game(), GameType.DS) >= 0)
+    .map(Type::name)
+    .sorted()
+    .map(name -> {
+        final String types = typeRegistry.hashByType.keySet().stream()
+            .filter(type -> type instanceof RTTIClass cls && !name.equals(cls.getFullTypeName()) && cls.isInstanceOf(name))
+            .map(x -> "<li>`%s`</li>".formatted(x.getFullTypeName()))
+            .sorted()
+            .collect(Collectors.joining());
+        return "<li>`%s`<ul>%s</ul></li>".formatted(name, types);
+    })
+    .collect(Collectors.joining("", "<ul>", "</ul>"));
+-->
 
 For data exchange, we use an in-house format called `DMF` (Decima Model Format) that has a counterpart addon for [Blender](https://www.blender.org/), a free 3D computer graphics software tool.
 
