@@ -1,33 +1,53 @@
 # Getting started
 
-When you open Decima Workshop for the first time, you will
-be welcomed with an empty window. The first thing you need to is to create a new project.
+When you open Decima Workshop for the first time, you will be welcomed with an empty window. The first thing you need to
+is to create a new project.
 
 ## Project creation
 
-In the main menu, use <kbd>File</kbd> &rArr; <kbd>New</kbd> &rArr; <kbd>Project...</kbd> to open the project creation dialog:
+In the main menu, use <kbd>File</kbd> &rArr; <kbd>New</kbd> &rArr; <kbd>Project...</kbd> to open the project creation
+dialog:
 
 ![](assets/project-creation-dialog.png)
 
-Don't be worry, you will understand purpose of each field in a moment.
+Don't worry, you will understand the purpose of each field in a moment.
 
 |Field|Description|
 |-----|-----------|
 |Project &rArr; Name|Name of the project presented in the navigator|
 |Project &rArr; Type|Which game this project is working with|
-|Game &rArr; Executable file|Path to the game's binary executable.<br>For most games, it's the only <kbd>.exe</kbd> file located in the game's root folder.|
-|Game &rArr; Data directory|Path to the game's archives folder.<br>For most games, it's a folder in the game's root folder that contains a bunch of <kbd>.bin</kbd> files.|
-|Game &rArr; Compressor library|Path to the compressor library used for compressing/decompressing game data.<br>For most games, it's a file in the game's root folder called <kbd>oo2core_XXX.dll</kbd>.|
-|Metadata &rArr; Type information|Path to a file containing information about all data types found in game files.|
-|Metadata &rArr; Archive information|Path to a file containing information about archive names.<br>This file is not required, but can be useful for Death Stranding as its archives have unreadable names.|
-|Metadata &rArr; File listings|Path to a file containing information about the complete list of files.<br>This file is not required, but all projects will benefit from it as it includes files that can't be normally seen<br>under their original names (instead, you would see a bunch of files under the <kbd>&lt;unnamed&gt;</kbd> folder in the navigator tree)|
+|Game &rArr; Executable file|Path to the game's binary executable.<br>For most games, it's the only <kbd>.exe</kbd> file located in the game's root folder|
+|Game &rArr; Data directory|Path to the game's archives folder.<br>For most games, it's a folder in the game's root folder that contains a bunch of <kbd>.bin</kbd> files|
+|Game &rArr; Compressor library|Path to the compressor library used for compressing/decompressing game data.<br>For most games, it's a file in the game's root folder called <kbd>oo2core_XXX.dll</kbd>|
+|Metadata &rArr; Type information|Path to a file containing information about all data types found in game files|
+|_Metadata &rArr; Archive information_|Path to a file containing information about archive names.<br>This file is not required, but can be useful for Death Stranding as its archives have unreadable names|
+|_Metadata &rArr; File listings_|Path to a file containing information about the complete list of files.<br>This file is not required, but all projects will benefit from it as it includes files that can't be normally seen<br>under their original names (instead, you would see a bunch of files under the <kbd>&lt;unnamed&gt;</kbd> folder in the navigator)|
 
-Once you have filled all the required fields, you can press the <kbd>OK</kbd> button to continue. On the left, you will
-see your project that you can double-click on to expand and start exploring its files.
+### Metadata files
+
+Metadata files are shipped with Decima Workbench and located in
+the [data](https://github.com/ShadelessFox/decima/tree/master/data) directory:
+
+|Name|Description|
+|----|-----------|
+|`xxx_types.json.gz`|Type information|
+|`xxx_archives.json.gz`|Archive information|
+|`xxx_paths.txt.gz`|File listings|
+
+Where `xxx` is the short name of the game these files are used for:
+
+|Name|Description|
+|----|-----------|
+|`ds`|Death Stranding|
+|`dsdc`|Death Stranding Director's Cut|
+|`hzd`|Horizon Zero Dawn|
+
+Once you have filled in all the required fields, you can press the <kbd>OK</kbd> button to continue. On the left, you will
+see the project you can double-click on to expand and explore its files.
 
 ## Replacing files
 
-In the navigator tree, right-click on a file you want and select an appropriate action:
+In the navigator, right-click on a file you want and select an appropriate action:
 
 - <kbd>Replace Contents...</kbd> to replace file contents with another file from the filesystem
 - <kbd>Export Contents...</kbd> to export file contents to the filesystem
@@ -40,7 +60,7 @@ In the main menu, use <kbd>File</kbd> &rArr; <kbd>Repack...</kbd> to open the "P
 
 ![](assets/persist-changes-dialog.png)
 
-A several options are present to control how the changes are persisted:
+Several options are present to control how the changes are persisted:
 
 |Name|Description|
 |----|-----------|
