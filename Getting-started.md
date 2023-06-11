@@ -24,7 +24,7 @@ Don't worry, you will understand the purpose of each field in a moment.
 |_Metadata &rArr; File listings_|Path to a file containing information about the complete list of files.<br>This file is not required, but all projects will benefit from it as it includes files that can't be normally seen<br>under their original names (instead, you would see a bunch of files under the <kbd>&lt;unnamed&gt;</kbd> folder in the navigator)|
 
 #### Footnotes
-1. You can only use `.dll` files on Windows. Most games on Decima was never released for other OSes but Windows, so you will need to find a version of the library that was _specifically_ compiled for that OS. TL;DR: For Linux, you'll need a `.so` file, and `.dylib` for macOS.
+1. You can only use `.dll` files on Windows. Most games on Decima was never released for other OSes but Windows, so you will need to find a version of the library that was _specifically_ compiled for that OS. For Linux, you'll need a `.so` file, and `.dylib` for macOS.
 
 ### Metadata files
 
