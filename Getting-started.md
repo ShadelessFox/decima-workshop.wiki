@@ -18,7 +18,7 @@ Don't worry, you will understand the purpose of each field in a moment.
 |Project &rArr; Type|Which game this project is working with|
 |Game &rArr; Executable file|Path to the game's binary executable.<br>For most games, it's the only <kbd>.exe</kbd> file located in the game's root folder|
 |Game &rArr; Data directory|Path to the game's archives folder.<br>For most games, it's a folder in the game's root folder that contains a bunch of <kbd>.bin</kbd> files|
-|Game &rArr; Compressor library|Path to the compressor library used for compressing/decompressing game data.<br>For most games, it's a file in the game's root folder called <kbd>oo2core_XXX.dll</kbd>[[1]](#Footnotes)|
+|Game &rArr; Compressor library|Path to the compressor library used for compressing/decompressing game data.<br>For most games, it's a file in the game's root folder called <kbd>oo2core_XXX.dll</kbd> [[1]](#Footnotes)|
 |Metadata &rArr; Type information|Path to a file containing information about all data types found in game files|
 |_Metadata &rArr; Archive information_|Path to a file containing information about archive names.<br>This file is not required but can be useful for Death Stranding as its archives have unreadable names|
 |_Metadata &rArr; File listings_|Path to a file containing information about the complete list of files.<br>This file is not required, but all projects will benefit from it as it includes files that can't be normally seen<br>under their original names (instead, you would see a bunch of files under the <kbd>&lt;unnamed&gt;</kbd> folder in the navigator)|
