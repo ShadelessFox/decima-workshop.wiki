@@ -10,6 +10,7 @@
     - [Binary Viewer](Core-editor)
     - [Audio Player](Core-editor)
 - [Binary Editor](Binary-editor)
+- [Command-line interface][CLI]
 
 ### Technical Information
 
