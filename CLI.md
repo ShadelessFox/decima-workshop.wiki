@@ -30,6 +30,11 @@ This will show the list of available commands.
 | [`repack`](#repacking)        | Adds or overwrites files in archives             |
 | [`get-oodle`](#getting-oodle) | Downloads Oodle compression library              |
 
+> [!NOTE]
+> Most of the commands require a project. For more information, see [Getting started](Getting-started#project-creation).
+> 
+> Once you have a project, you can grab its identifier (**UUID**) from the **Edit Project** dialog.
+
 ### Repacking
 
 #### Usage
