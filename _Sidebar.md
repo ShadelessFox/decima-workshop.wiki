@@ -12,7 +12,7 @@
 - [Binary Editor](Binary-editor)
 - [Command-line interface](CLI)
     - [Repacking](CLI#repacking)
-    - [Localization](CLI#localization)
+    - [Localization](CLI#localizing-the-game)
 
 ### Technical Information
 
