@@ -11,6 +11,8 @@
     - [Audio Player](Core-editor)
 - [Binary Editor](Binary-editor)
 - [Command-line interface](CLI)
+    - [Repacking](CLI#repacking)
+    - [Localization](CLI#localization)
 
 ### Technical Information
 
