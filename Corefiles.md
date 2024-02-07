@@ -3,7 +3,7 @@
 |Killzone 2|[RTTIBin 1.58](#rttibin-158)|
 |Killzone 3, Until Dawn Beta|[RTTIBin 1.73](#rttibin-173)|
 |Killzone 4, Until Dawn|[RTTIBin 2.12](#rttibin-212) [＊](#compressed-core-files)|
-|RIGS: Mechanized Combat League|[RTTIBin 2.19](#rttibin-219) [＊](#compressed-core-files)|
+|RIGS: Mechanized Combat League|[RTTIBin 2.19](#rttibin-212) [＊](#compressed-core-files)|
 
 ### RTTIBin 1.58
 
