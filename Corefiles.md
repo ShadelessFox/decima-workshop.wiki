@@ -136,8 +136,8 @@ rtti_allocations object_construction_allocations;
  }
  
  typedef struct {
--    byte version[15]; Assert(version == "RTTIBin<1.73>\x20\x20");
-+    byte version[15]; Assert(version == "RTTIBin<1.58>\x20\x20");
+-    byte version[15]; Assert(version == "RTTIBin<1.58>\x20\x20");
++    byte version[15]; Assert(version == "RTTIBin<1.73>\x20\x20");
      ubyte endian;
      
      if (endian) {
@@ -145,14 +145,14 @@ rtti_allocations object_construction_allocations;
  } rtti_object_types;
  
  typedef struct (rtti_object_types& object_types) {
--    varint count; // total explicit objects
--    
++    varint count; // total explicit objects
++    
      struct {
          GUID guid;
          uint size;
-+        uint unk0;
-+        uint unk1;
-+        uint unk2;
+-        uint unk0;
+-        uint unk1;
+-        uint unk2;
      } entry[varint_get(object_types.count)];
  } rtti_object_headers;
 ```
