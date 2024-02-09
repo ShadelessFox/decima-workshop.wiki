@@ -65,7 +65,7 @@ decima.bat repack
 
 You can utilize CLI's capabilities to repack archives without GUI interactions easily.
 
-Let's say you want to repack Death Stranding archives with the following files:
+Let's say you want to repack the following files from Death Stranding:
 - `ds/artparts/characters/sam_sam/part_sam_body_naked.core`
 - `ds/artparts/characters/sam_sam/part_sam_body_private.core`
 
