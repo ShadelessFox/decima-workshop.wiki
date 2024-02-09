@@ -65,14 +65,18 @@ decima.bat repack
 
 You can utilize CLI's capabilities to repack archives without GUI interactions easily.
 
-First, you'll need to prepare a folder with the hierarchical structure
-of files that you need to add to the archive. For example:
+Let's say you want to repack Death Stranding archives with the following files:
+- `ds/artparts/characters/sam_sam/part_sam_body_naked.core`
+- `ds/artparts/characters/sam_sam/part_sam_body_private.core`
+
+You will need to prepare a folder with the hierarchical structure of files that you need to add to the archive:
 
 ```
-\--ds
-   \--artparts
-      \--characters
-         \--sam_sam
+<source directory>
+   \--ds
+      \--artparts
+         \--characters
+            \--sam_sam
                 part_sam_body_naked.core
                 part_sam_body_private.core
 ```
@@ -80,7 +84,7 @@ of files that you need to add to the archive. For example:
 When everything is ready, you can execute the following command in the terminal:
 
 ```bash
-decima.bat repack --backup --project <project> path/to/archive.bin path/to/files_to_repack
+decima.bat repack --backup --project <project> path/to/archive.bin <source directory>
 ```
 
 > [!NOTE]
