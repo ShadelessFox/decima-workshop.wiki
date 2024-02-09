@@ -4,6 +4,7 @@
 |Killzone 3, Until Dawn Beta|[RTTIBin 1.73](#rttibin-173)|
 |Killzone 4, Until Dawn|[RTTIBin 2.12](#rttibin-212) [＊](#compressed-core-files)|
 |RIGS: Mechanized Combat League|[RTTIBin 2.19](#rttibin-212) [＊](#compressed-core-files)|
+|Horizon Zero Dawn, Death Stranding|[RTTIBinaryVersion 2](#rttibinaryversion-2)|
 
 ### RTTIBin 1.58
 
@@ -284,7 +285,7 @@ rtti_allocations object_construction_allocations;
 
 ### Compressed core files
 
-Starting from Killzone 4, actual data is also additionally wrapped in a compressed archive:
+The actual .core data is also additionally wrapped in a compressed archive:
 
 ```c
 LittleEndian();
@@ -303,4 +304,18 @@ struct {
         struct { ubyte data[chunk_sizes[chunk_index]]; } chunk;
     }
 } chunks;
+```
+
+### RTTIBinaryVersion 2
+
+```c
+LittleEndian();
+
+while (!FEof()) {
+    struct {
+        uquad type_id;
+        uint size;
+        ubyte data[size];
+    } entry;
+}
 ```
