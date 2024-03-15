@@ -30,10 +30,21 @@ This will show the list of available commands.
 | [`repack`](#repacking)                 | Adds or overwrites files in archives             |
 | [`get-oodle`](#getting-oodle)          | Downloads Oodle compression library              |
 
-> [!NOTE]
-> Most of the commands require a project. See [Getting started](Getting-started#project-creation) for more information.
->
-> Once you have a project, grab its identifier (**UUID**) from the **Edit Project** dialog.
+### Specifying the project
+
+For use with the CLI, you can obtain a project in two ways:
+
+- Create a new project following the instructions [here](Getting-started#project-creation),
+  then open its configuration again and grab its identifier from the **UUID** field.
+- Supply the path to the game's directory, for example:
+    - `C:\Program Files (x86)\Steam\steamapps\common\Horizon Zero Dawn`
+    - `E:\SteamLibrary\steamapps\common\DEATH STRANDING DIRECTORS CUT`
+
+Then you can specify the project using the `-p`/`--project` option in most commands:
+```bash
+decima.bat ... --project "C:\Program Files (x86)\Steam\steamapps\common\Horizon Zero Dawn"
+decima.bat ... --project "64e3402d-132d-48ea-ad2b-b7951ca8a754"
+```
 
 ### Repacking
 
@@ -45,15 +56,15 @@ decima.bat repack [options] <path to archive to repack> <path to files to add>
 
 #### Options
 
-| Names                  | Default | Description                                                                                             |
-|------------------------|---------|---------------------------------------------------------------------------------------------------------|
-| `-p` or `--project`    |         | The working project                                                                                     |
-| `-b` or `--backup`     | `false` | Create a backup of the destination archive if exists                                                    |
-| `-e` or `--encrypt`    | `false` | Encrypt the archive (**supported by Death Stranding only**)                                             |
-| `-t` or `--truncate`   | `false` | Truncate the archive                                                                                    |
-| `-l` or `--level`      | `FAST`  | Compression level                                                                                       |
+| Names                  | Default | Description                                                                                              |
+|------------------------|---------|----------------------------------------------------------------------------------------------------------|
+| `-p` or `--project`    |         | [The working project](#specifying-the-project)                                                           |
+| `-b` or `--backup`     | `false` | Create a backup of the destination archive if exists                                                     |
+| `-e` or `--encrypt`    | `false` | Encrypt the archive (**supported by Death Stranding only**)                                              |
+| `-t` or `--truncate`   | `false` | Truncate the archive                                                                                     |
+| `-l` or `--level`      | `FAST`  | Compression level                                                                                        |
 | `--rebuild-prefetch`   | `true`  | Rebuild prefetch data. Must be used when files have changed in size; otherwise, the game **won't start** |
-| `--changed-files-only` | `true`  | Update only changed files in the prefetch. Must be used together with `--rebuild-prefetch`              |
+| `--changed-files-only` | `true`  | Update only changed files in the prefetch. Must be used together with `--rebuild-prefetch`               |
 
 Use the following command to get a complete overview of each option:
 
@@ -66,6 +77,7 @@ decima.bat repack
 You can utilize CLI's capabilities to repack archives without GUI interactions easily.
 
 Let's say you want to repack the following files from Death Stranding:
+
 - `ds/artparts/characters/sam_sam/part_sam_body_naked.core`
 - `ds/artparts/characters/sam_sam/part_sam_body_private.core`
 
