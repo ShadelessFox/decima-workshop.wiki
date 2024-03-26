@@ -16,6 +16,6 @@
 
 ### Technical Information
 
-- [Packfiles](Technical-packfiles)
+- [Archives](Archives)
 - [Corefiles](Corefiles)
 - [RTTI](Technical-rtti)
