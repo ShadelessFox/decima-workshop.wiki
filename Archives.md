@@ -1,7 +1,6 @@
 | Game                                   | Format                                                      |
 |----------------------------------------|-------------------------------------------------------------|
 | Horizon Zero Dawn                      | [Packfile Archive](#packfile-archive)                       |
-| Death Stranding (incl. director's cut) | [Packfile Archive (Encrypted)](#packfile-archive-encrypted) |
 | Death Stranding                        | [Packfile Archive (Encrypted)](#packfile-archive-encrypted) |
 | Horizon Forbidden West (PC)            | [Data Stream Archive](#data-stream-archive)                 |
 
