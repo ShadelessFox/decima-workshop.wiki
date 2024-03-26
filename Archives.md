@@ -94,7 +94,7 @@ uint32 key_1 = header.key + 1; // No tricks here, just increment the key by 1
 decrypt_header(&header.file_size, key_0, key_1);
 ```
 
-Other structures, such as `Chunk` and `File`, are 32-bytes long, so they are processed from the start:
+Other structures, such as `Chunk` and `File`, are 32 bytes long, so they are processed from the start:
 
 ```c
 Chunk chunk = ...;
