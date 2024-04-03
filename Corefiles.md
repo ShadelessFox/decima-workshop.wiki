@@ -306,6 +306,8 @@ struct {
 } chunks;
 ```
 
+Individual chunks are compressed using the LZ4 compression algorithm.
+
 ### RTTIBinaryVersion 2
 
 ```c
