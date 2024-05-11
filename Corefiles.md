@@ -3,7 +3,7 @@
 |Killzone 2|[RTTIBin 1.58](#rttibin-158)|
 |Killzone 3, Until Dawn Beta|[RTTIBin 1.73](#rttibin-173)|
 |Killzone 4, Until Dawn|[RTTIBin 2.12](#rttibin-212) [＊](#compressed-core-files)|
-|RIGS: Mechanized Combat League|[RTTIBin 2.19](#rttibin-212) [＊](#compressed-core-files)|
+|RIGS: Mechanized Combat League|[RTTIBin 2.19](#rttibin-219) [＊](#compressed-core-files)|
 |Horizon Zero Dawn, Death Stranding|[RTTIBinaryVersion 2](#rttibinaryversion-2)|
 
 ### RTTIBin 1.58
@@ -281,6 +281,18 @@ rtti_allocations object_construction_allocations;
 -rtti_atom_tables atom_tables (info);
 -varint indirect_object_index;
 -rtti_allocations object_construction_allocations;
+```
+
+### RTTIBin 2.19
+
+```diff
+@@ -1,5 +1,5 @@
+ typedef struct {
+-    byte version[15]; Assert(version == "RTTIBin<2.12>\x20\x03");
++    byte version[15]; Assert(version == "RTTIBin<2.19>\x20\x03");
+     ubyte endian;
+     
+     if (endian) {
 ```
 
 ### Compressed core files
