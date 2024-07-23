@@ -76,7 +76,7 @@ typedef struct (rtti_object_types& object_types) {
         uint unk0;
         uint unk1;
         uint unk2;
-    } entry[varint_get(object_types)];
+    } entry[varint_get(object_types.count)];
 } rtti_object_headers;
 
 typedef struct {
