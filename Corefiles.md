@@ -2,7 +2,8 @@
 |----|-----|
 |Killzone 2|[RTTIBin 1.58](#rttibin-158)|
 |Killzone 3, Until Dawn Beta|[RTTIBin 1.73](#rttibin-173)|
-|Killzone 4, Until Dawn|[RTTIBin 2.12](#rttibin-212) [＊](#compressed-core-files)|
+|Killzone: Mercenary|[RTTIBin 2.07](#rttibin-207)|
+|Killzone: Shadow Fall, Until Dawn|[RTTIBin 2.12](#rttibin-212) [＊](#compressed-core-files)|
 |RIGS: Mechanized Combat League|[RTTIBin 2.19](#rttibin-219) [＊](#compressed-core-files)|
 |Horizon Zero Dawn, Death Stranding|[RTTIBinaryVersion 2](#rttibinaryversion-2)|
 
@@ -132,21 +133,23 @@ rtti_allocations object_construction_allocations;
 ### RTTIBin 1.73
 
 ```diff
-@@ -19,7 +19,7 @@ uquad varint_get(varint& t) {
+--- RTTIBin 1.58
++++ RTTIBin 1.73
+@@ -19,7 +19,7 @@
  }
- 
+
  typedef struct {
 -    byte version[15]; Assert(version == "RTTIBin<1.58>\x20\x20");
 +    byte version[15]; Assert(version == "RTTIBin<1.73>\x20\x20");
      ubyte endian;
-     
+
      if (endian) {
-@@ -55,11 +55,12 @@ typedef struct (rtti_info& info) {
+@@ -59,12 +59,11 @@
  } rtti_object_types;
- 
+
  typedef struct (rtti_object_types& object_types) {
 +    varint count; // total explicit objects
-+    
++
      struct {
          GUID guid;
          uint size;
@@ -157,9 +160,35 @@ rtti_allocations object_construction_allocations;
  } rtti_object_headers;
 ```
 
+### RTTIBin 2.07
+
+```diff
+--- RTTIBin 1.73
++++ RTTIBin 2.07
+@@ -19,7 +19,7 @@
+ }
+
+ typedef struct {
+-    byte version[15]; Assert(version == "RTTIBin<1.73>\x20\x20");
++    byte version[15]; Assert(version == "RTTIBin<2.07>\x20\x20");
+     ubyte endian;
+
+     if (endian) {
+@@ -33,6 +33,7 @@
+     uint vram_allocation_count;
+     ushort required_bin_count;
+     ushort required_vram_bin_count;
++    ubyte unk_20[8];
+ } rtti_header;
+
+ typedef struct {
+```
+
 ### RTTIBin 2.12
 
 ```diff
+--- RTTIBin 2.07
++++ RTTIBin 2.12
 @@ -1,25 +1,5 @@
  typedef struct {
 -    switch (ReadUByte()) {
@@ -182,25 +211,25 @@ rtti_allocations object_construction_allocations;
 -}
 -
 -typedef struct {
--    byte version[15]; Assert(version == "RTTIBin<1.73>\x20\x20");
+-    byte version[15]; Assert(version == "RTTIBin<2.07>\x20\x20");
 +    byte version[15]; Assert(version == "RTTIBin<2.12>\x20\x03");
      ubyte endian;
-     
+
      if (endian) {
-@@ -31,92 +11,64 @@ typedef struct {
+@@ -31,88 +11,34 @@
      uint pointer_map_size;
      uint allocation_count;
      uint vram_allocation_count;
 -    ushort required_bin_count;
 -    ushort required_vram_bin_count;
+-    ubyte unk_20[8];
 +    uint asset_count;
  } rtti_header;
- 
+
  typedef struct {
 -    varint count;
--
 +    uint count;
-+    
+
      struct {
 -        ubyte length;
 +        uint length;
@@ -209,30 +238,34 @@ rtti_allocations object_construction_allocations;
 +        GUID uuid;
 +    } entry[count] <read=Str("%s", this.name), optimize=false>;
  } rtti_info;
- 
+
  typedef struct (rtti_info& info) {
 -    varint count;
 -
 -    if (varint_get(info.count) > 255) {
--        ushort indices[varint_get(count)] <read=Str("%s", info.entry[this].name)>;
+-        struct {
+-            ushort value;
+-        } entry[varint_get(count)] <read=Str("%s", info.entry[value].name)>;
 -    } else {
--        ubyte indices[varint_get(count)] <read=Str("%s", info.entry[this].name)>;
+-        struct {
+-            ubyte value;
+-        } entry[varint_get(count)] <read=Str("%s", info.entry[value].name)>;
 -    }
 +    uint count;
 +    uint indices[count] <read=Str("%s", info.entry[this].name)>;
  } rtti_object_types;
- 
+
  typedef struct (rtti_object_types& object_types) {
 -    varint count; // total explicit objects
 +    uint count; // total explicit objects
-     
+
      struct {
          GUID guid;
          uint size;
 -    } entry[varint_get(object_types.count)];
 +    } entry[object_types.count];
  } rtti_object_headers;
- 
+
 -typedef struct {
 -    varint count;
 -
@@ -248,11 +281,11 @@ rtti_allocations object_construction_allocations;
 -} rtti_allocations;
 -
 -typedef struct (rtti_info& info) {
--    if (ReadUByte() == 0) {    
+-    if (ReadUByte() == 0) {
 -        varint kind;
 -        varint type <read=Str("%s", info.entry[varint_get(this)].name)>;
 -        varint count;
--    
+-
 -        struct {
 -            varint size;
 -            ubyte data[varint_get(size)];
@@ -286,12 +319,14 @@ rtti_allocations object_construction_allocations;
 ### RTTIBin 2.19
 
 ```diff
+--- RTTIBin 2.12
++++ RTTIBin 2.19
 @@ -1,5 +1,5 @@
  typedef struct {
 -    byte version[15]; Assert(version == "RTTIBin<2.12>\x20\x03");
 +    byte version[15]; Assert(version == "RTTIBin<2.19>\x20\x03");
      ubyte endian;
-     
+
      if (endian) {
 ```
 
