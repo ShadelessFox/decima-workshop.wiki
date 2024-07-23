@@ -69,14 +69,14 @@ typedef struct (rtti_info& info) {
     }
 } rtti_object_types;
 
-typedef struct (rtti_object_types& types) {
+typedef struct (rtti_object_types& object_types) {
     struct {
         GUID guid;
         uint size;
         uint unk0;
         uint unk1;
         uint unk2;
-    } entry[varint_get(types.count)];
+    } entry[varint_get(types.object_types)];
 } rtti_object_headers;
 
 typedef struct {
