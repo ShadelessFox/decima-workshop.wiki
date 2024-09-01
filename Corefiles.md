@@ -36,7 +36,7 @@ uquad varint_get(varint& t) {
 typedef struct {
     byte version[15]; Assert(version == "RTTIBin<1.58>\x20\x20");
     ubyte endian;
-    
+
     if (endian) {
         BigEndian();
     } else {
@@ -421,46 +421,6 @@ typedef struct (rtti_object_types& object_types) {
     } entry[object_types.count];
 } rtti_object_headers;
 
-typedef struct {
-    varint count;
-
-    if (varint_get(count)) {
-        struct {
-            varint size;
-            varint alignment;
-            varint size2;
-            varint size3;
-            varint size4;
-        } entry[varint_get(count)] <optimize=false>;
-    }
-} rtti_allocations;
-
-typedef struct (rtti_info& info) {
-    if (ReadUByte() == 0) {    
-        varint kind;
-        varint type <read=Str("%s", info.entry[varint_get(this)].name)>;
-        varint count;
-    
-        struct {
-            varint size;
-            ubyte data[varint_get(size)];
-        } data[varint_get(count)] <optimize=false>;
-    } else {
-        varint type <read=Str("%s", info.entry[varint_get(this)].name)>;
-        varint count;
-
-        struct {
-            varint size;
-            ubyte data[varint_get(size)];
-        } data[varint_get(count)] <optimize=false>;
-    }
-} rtti_atom_table;
-
-typedef struct (rtti_info& info) {
-    varint count;
-    rtti_atom_table tables (info) [varint_get(count)] <optimize=false>;
-} rtti_atom_tables;
-
 rtti_header header;
 rtti_info info;
 rtti_object_types object_types (info);
@@ -509,46 +469,6 @@ typedef struct (rtti_object_types& object_types) {
         uint size;
     } entry[object_types.count];
 } rtti_object_headers;
-
-typedef struct {
-    varint count;
-
-    if (varint_get(count)) {
-        struct {
-            varint size;
-            varint alignment;
-            varint size2;
-            varint size3;
-            varint size4;
-        } entry[varint_get(count)] <optimize=false>;
-    }
-} rtti_allocations;
-
-typedef struct (rtti_info& info) {
-    if (ReadUByte() == 0) {    
-        varint kind;
-        varint type <read=Str("%s", info.entry[varint_get(this)].name)>;
-        varint count;
-    
-        struct {
-            varint size;
-            ubyte data[varint_get(size)];
-        } data[varint_get(count)] <optimize=false>;
-    } else {
-        varint type <read=Str("%s", info.entry[varint_get(this)].name)>;
-        varint count;
-
-        struct {
-            varint size;
-            ubyte data[varint_get(size)];
-        } data[varint_get(count)] <optimize=false>;
-    }
-} rtti_atom_table;
-
-typedef struct (rtti_info& info) {
-    varint count;
-    rtti_atom_table tables (info) [varint_get(count)] <optimize=false>;
-} rtti_atom_tables;
 
 rtti_header header;
 rtti_info info;
