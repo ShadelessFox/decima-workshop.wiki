@@ -486,7 +486,7 @@ LittleEndian();
 uint32 magic; Assert(magic == 0xCB10C183);
 uint32 chunk_size;
 uint64 output_size;
-GUID uuid;
+ubyte checksum[16]; // MurmurHash3 of the decompressed data
 
 local uint32 chunk_index;
 local uint32 chunk_count = (output_size + chunk_size - 1) / chunk_size;
