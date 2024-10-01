@@ -34,7 +34,7 @@ uquad varint_get(varint& t) {
 }
 
 typedef struct {
-    byte version[15]; Assert(version == "RTTIBin<1.58>\x20\x20");
+    byte version[15]; Assert(version == "RTTIBin<1.58>  ");
     ubyte endian;
 
     if (endian) {
@@ -157,7 +157,7 @@ uquad varint_get(varint& t) {
 }
 
 typedef struct {
-    byte version[15]; Assert(version == "RTTIBin<1.73>\x20\x20");
+    byte version[15]; Assert(version == "RTTIBin<1.73>  ");
     ubyte endian;
 
     if (endian) {
@@ -279,7 +279,7 @@ uquad varint_get(varint& t) {
 }
 
 typedef struct {
-    byte version[15]; Assert(version == "RTTIBin<2.07>\x20\x20");
+    byte version[15]; Assert(version == "RTTIBin<2.07>  ");
     ubyte endian;
 
     if (endian) {
@@ -382,7 +382,8 @@ rtti_allocations object_construction_allocations;
 
 ```cpp
 typedef struct {
-    byte version[15]; Assert(version == "RTTIBin<2.12>\x20\x03");
+    byte version[14]; Assert(version == "RTTIBin<2.12> ");
+    ubyte platform; Assert(platform == 3); // PINK
     ubyte endian;
 
     if (endian) {
@@ -431,7 +432,8 @@ rtti_object_headers object_headers (object_types);
 
 ```cpp
 typedef struct {
-    byte version[15]; Assert(version == "RTTIBin<2.19>\x20\x03");
+    byte version[14]; Assert(version == "RTTIBin<2.19> ");
+    ubyte platform; Assert(platform == 3); // PINK
     ubyte endian;
 
     if (endian) {
