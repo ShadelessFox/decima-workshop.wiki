@@ -1,10 +1,13 @@
-| Game                                   | Format                                                      |
-|----------------------------------------|-------------------------------------------------------------|
-| Horizon Zero Dawn                      | [Packfile Archive](#packfile-archive)                       |
-| Death Stranding                        | [Packfile Archive (Encrypted)](#packfile-archive-encrypted) |
-| Horizon Forbidden West (PC)            | [Data Stream Archive](#data-stream-archive)                 |
+| Game                              | Format                                                      |
+|-----------------------------------|-------------------------------------------------------------|
+| Horizon Zero Dawn                 | [PackFile Archive](#packfile-archive)                       |
+| Death Stranding                   | [PackFile Archive (Encrypted)](#packfile-archive-encrypted) |
+| Horizon Forbidden West (PC)       | [DirectStorage Archive](#directstorage-archive)             |
+| Horizon Zero Dawn Remastered (PC) | [DirectStorage Archive](#directstorage-archive)             |
 
-### Packfile Archive
+### PackFile Archive
+
+All assets are stored inside archives.
 
 ```c
 typedef struct {
@@ -42,7 +45,7 @@ File files[file_entry_count];
 Chunk chunks[chunk_entry_count];
 ```
 
-### Packfile Archive (Encrypted)
+### PackFile Archive (Encrypted)
 
 ```diff
 @@ -17,7 +17,7 @@ typedef struct {
@@ -139,11 +142,22 @@ ubyte data[] = read(offset = chunk.compressed_span.offset, size = chunk.compress
 decrypt_data(data, chunk.span);
 ```
 
-### Data Stream Archive
+### DirectStorage Archive
+
+Unlike PackFiles, DirectStorage archives contain raw data split into compressed chunks. The contents can't be extracted
+without external description or metadata.
+
+> [!NOTE]
+> In Horizon Forbidden West, the contents of `.core` and `.core.stream` files is described by the `LocalCacheWinGame\package\streaming_graph.core`
+> file stored as a [regular core file](Corefiles#rttibinaryversion-2).
+
+> [!NOTE]
+> In Horizon Zero Dawn Remastered, the contents of `.core` and `.stream` files is described by the `LocalCacheDX12\package\PackFileLocators.bin`
+> file. For information about its structure, see [this paragraph](#PackFileLocatorsbin).
 
 ```c
 typedef struct {
-    uint32 magic; Assert(magic == 0x52415344);
+    char magic[4]; Assert(magic == "DSAR");
     uint16 version_major; Assert(version_major == 3);
     uint16 version_minor; Assert(version_minor == 1);
     uint32 chunk_count;
@@ -168,4 +182,26 @@ typedef struct {
 LittleEndian();
 Header header;
 Chunk chunks[header.chunk_count];
+```
+
+### PackFileLocators.bin
+
+Used in Horizon Zero Dawn Remastered.
+
+```c
+typedef struct {
+    uquad Name <format=hex>; // Presumably a MurmurHash3 hash of the name
+    uint Offset;
+    uint Length;
+} PackfileEntry;
+
+typedef struct {
+    uint NameLength <hidden=true>;
+    char Name[NameLength];
+    uint NumEntries <hidden=true>;
+    PackfileEntry Entries [NumEntries];
+} Packfile <read=(this.Name)>;
+
+uint NumPackfiles <hidden=true>;
+Packfile Packfiles [NumPackfiles] <optimize=false>;
 ```
