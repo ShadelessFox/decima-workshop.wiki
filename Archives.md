@@ -152,7 +152,7 @@ without external description or metadata.
 > file stored as a [regular core file](Corefiles#rttibinaryversion-2).
 
 > [!NOTE]
-> In Horizon Zero Dawn Remastered, the contents of `.core` and `.stream` files is described by the `LocalCacheDX12\package\PackFileLocators.bin`
+> In Horizon Zero Dawn Remastered, the contents of `.core` and `.core.stream` files is described by the `LocalCacheDX12\package\PackFileLocators.bin`
 > file. For information about its structure, see [this paragraph](#PackFileLocatorsbin).
 
 ```c
