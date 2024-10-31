@@ -193,13 +193,13 @@ typedef struct {
     uquad Name <format=hex>; // Presumably a MurmurHash3 hash of the name
     uint Offset;
     uint Length;
-} PackfileEntry;
+} PackfileFile <read=Str("%016Lx @ %d (%d bytes)", this.Name, this.Offset, this.Length)>;
 
 typedef struct {
     uint NameLength <hidden=true>;
     char Name[NameLength];
-    uint NumEntries <hidden=true>;
-    PackfileEntry Entries [NumEntries];
+    uint NumFiles <hidden=true>;
+    PackfileFile Files [NumFiles];
 } Packfile <read=(this.Name)>;
 
 uint NumPackfiles <hidden=true>;
