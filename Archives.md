@@ -152,8 +152,8 @@ without external description or metadata.
 > file stored as a [regular core file](Corefiles#rttibinaryversion-2).
 
 > [!NOTE]
-> In Horizon Zero Dawn Remastered, the contents of `.core` and `.core.stream` files is described by the `LocalCacheDX12\package\PackFileLocators.bin`
-> file. For information about its structure, see [this paragraph](#PackFileLocatorsbin).
+> In Horizon Zero Dawn Remastered, the contents of `.core` and `.stream` files is described by the `LocalCacheDX12\package\PackFileLocators.bin`
+> file. For information about its structure, see [this paragraph](#PackFileLocators).
 
 ```c
 typedef struct {
@@ -184,7 +184,7 @@ Header header;
 Chunk chunks[header.chunk_count];
 ```
 
-### PackFileLocators.bin
+### PackFileLocators
 
 Used in Horizon Zero Dawn Remastered.
 
