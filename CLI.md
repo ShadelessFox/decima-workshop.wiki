@@ -148,7 +148,7 @@ The source language is used as a reference for the localization. The target lang
 > You can't add a new language to the game; you can only translate the existing ones.
 
 <details>
-<summary>Supported languages by Horizon Zero Dawn</summary>
+<summary>Languages supported by Horizon Zero Dawn</summary>
 
 - `Arabic`
 - `Chinese_Simplified`
@@ -175,7 +175,7 @@ The source language is used as a reference for the localization. The target lang
 </details>
 
 <details>
-<summary>Supported languages by Death Stranding</summary>
+<summary>Languages supported by Death Stranding</summary>
 
 - `Arabic`
 - `Chinese_Simplified`
