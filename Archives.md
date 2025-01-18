@@ -47,6 +47,8 @@ Chunk chunks[chunk_entry_count];
 
 ### PackFile Archive (Encrypted)
 
+Uses the same layout as in regular PackFile archives, but has a different magic value:
+
 ```diff
 @@ -17,7 +17,7 @@ typedef struct {
  } Chunk;
@@ -153,7 +155,7 @@ without external description or metadata.
 
 > [!NOTE]
 > In Horizon Zero Dawn Remastered, the contents of `.core` and `.stream` files is described by the `LocalCacheDX12\package\PackFileLocators.bin`
-> file. For information about its structure, see [this paragraph](#PackFileLocators).
+> file. For information about its structure, see [this paragraph](#PackFileLocatorsbin).
 
 ```c
 typedef struct {
@@ -184,9 +186,10 @@ Header header;
 Chunk chunks[header.chunk_count];
 ```
 
-### PackFileLocators
+### `PackFileLocators.bin`
 
-Used in Horizon Zero Dawn Remastered.
+> [!NOTE]
+> This file is exclusive to Horizon Zero Dawn Remastered
 
 ```c
 typedef struct {
@@ -207,6 +210,9 @@ Packfile Packfiles [NumPackfiles] <optimize=false>;
 ```
 
 ### `streaming_links.core`
+
+> [!NOTE]
+> This file is exclusive to Horizon Forbidden West
 
 Auxiliary file required and referenced by the `StreamingGraphResource` object from the `streaming_graph.core` file.
 
