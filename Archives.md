@@ -205,3 +205,38 @@ typedef struct {
 uint NumPackfiles <hidden=true>;
 Packfile Packfiles [NumPackfiles] <optimize=false>;
 ```
+
+### `streaming_links.core`
+
+Auxiliary file required and referenced by the `StreamingGraphResource` object from the `streaming_graph.core` file.
+
+Contains a table of pairs of variable-length indices that denote the target group and object index of a link.
+
+Routine for decoding a single link at the given pointer into the `streming_links.bin` data:
+
+```c
+void read_link(uint8* in_streaming_links, int32* out_subgroup_index, uint32* out_object_index) {
+    uint8 link = *in_streaming_links++;
+    if (link & 0x40) {
+        // Link inside the current group
+        *out_subgroup_index = -1;
+        *out_object_index   = read_varint(in_streaming_links, link, 0x3f);
+    } else {
+        // Link inside a subgroup
+        *out_subgroup_index = read_varint(in_streaming_links, link, 0x3f);
+        *out_object_index   = read_varint(in_streaming_links, *in_streaming_links++, 0x7f);    
+    }
+} 
+
+uint32 read_varint(uint8* in_data, uint32 packed, uint32 mask) {
+    uint32 value = packed & mask;
+    if (packed & 0x80) {
+        uint8 temp;
+        do {
+            temp  = *in_data++;
+            value = (value << 7) | (temp & 0x7f);
+        } while (temp & 0x80);
+    }
+    return value;
+}
+```
