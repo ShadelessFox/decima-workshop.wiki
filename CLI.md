@@ -41,6 +41,7 @@ For use with the CLI, you can obtain a project in two ways:
     - `E:\SteamLibrary\steamapps\common\DEATH STRANDING DIRECTORS CUT`
 
 Then you can specify the project using the `-p`/`--project` option in most commands:
+
 ```bash
 decima.bat ... --project "C:\Program Files (x86)\Steam\steamapps\common\Horizon Zero Dawn"
 decima.bat ... --project "64e3402d-132d-48ea-ad2b-b7951ca8a754"
@@ -235,10 +236,14 @@ The format is simple and easy to understand:
   "target": "Japanese",
   "files": {
     "localized/sentences/ds_lines_cutscene/sq_cs00_s00100/sentences.core": {
-      "110c1799-48d4-8f42-8c67-e47aaec4b906": {
-        "source": "The \"Rope\", along with the \"Stick\" are two of mankind's oldest tools.",
-        "target": "「なわ」は、「棒」とならんで、\nもっとも古い人間の「道具」の一つだった。",
-        "show": "always"
+      "3e87837d-bb1c-d746-9048-87ff70e79d1b": {
+        "source": "Once, there was an explosion...",
+        "target": "昔 爆発があった",
+        "voice": {
+          "gender": "Male",
+          "name": "Sam"
+        },
+        "show": "auto"
       }
     }
   }
@@ -249,15 +254,17 @@ The format is simple and easy to understand:
 > You must not change the top-level `source` and `target` fields. They are used to identify the source and target
 > languages specified during the export by the tool to merge changed lines into the game files correctly.
 
-You are interested in the object with the UUID key.
+You are interested in objects that have a sequence of random characters as their key.
 
-- The `source` field contains the original text that can be used as a reference. You should not edit this field
-- The `target` field contains the translated text. This is the field you will be editing
+- The `source` field contains the original text that can be used as a reference. You should **not** edit this field.
+- The `target` field contains the translated text. This is the field you will be editing.
+- The `voice` field is an optional and may not be present for every line. Contains information about the speaker and
+  their gender. Changes don't have any effect.
 - The `show` field is used to control the visibility of the subtitle in the game. Valid values are:
 -
     - `always` - the subtitle will always be shown even if subtitles are turned off in the game settings
 -
-    - `never` - the subtitle will never be shown even if subtitles are turned on in the game settings
+- `never` - the subtitle will never be shown even if subtitles are turned on in the game settings
 -
     - `auto` - the subtitle will be shown only if subtitles are turned on in the game settings
 
