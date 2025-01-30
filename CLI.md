@@ -264,7 +264,7 @@ You are interested in objects that have a sequence of random characters as their
 -
     - `always` - the subtitle will always be shown even if subtitles are turned off in the game settings
 -
-- `never` - the subtitle will never be shown even if subtitles are turned on in the game settings
+    - `never` - the subtitle will never be shown even if subtitles are turned on in the game settings
 -
     - `auto` - the subtitle will be shown only if subtitles are turned on in the game settings
 
