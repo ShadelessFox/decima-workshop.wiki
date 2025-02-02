@@ -19,3 +19,7 @@
 - [Archives](Archives)
 - [Corefiles](Corefiles)
 - [RTTI](Technical-rtti)
+
+### Troubleshooting
+
+- [Decima Workshop won't start](Troubleshooting#decima-workshop-wont-start)
