@@ -393,8 +393,8 @@ typedef struct {
     }
 
     uint pointer_map_size;
-    uint allocation_count;
-    uint vram_allocation_count;
+    uint string_table_count;
+    uint wide_string_table_count;
     uint asset_count;
 } rtti_header;
 
@@ -443,8 +443,8 @@ typedef struct {
     }
 
     uint pointer_map_size;
-    uint allocation_count;
-    uint vram_allocation_count;
+    uint string_table_count;
+    uint wide_string_table_count;
     uint asset_count;
 } rtti_header;
 
