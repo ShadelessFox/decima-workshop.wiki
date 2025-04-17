@@ -105,7 +105,7 @@ decima.bat repack --backup --project <project> path/to/archive.bin <source direc
 >
 > - For **Death Stranding**, it's `<game directory>/data/59b95a781c9170b0d13773766e27ad90.bin`
 >
-> - For **Horizon Zero Dawn**, it's `<game directory/Packed_DX12/Patch.bin>`, but you can create your own archive
+> - For **Horizon Zero Dawn**, it's `<game directory>/Packed_DX12/Patch.bin`, but you can create your own archive
     called `Patch_YourModName.bin`.
 
 ### Getting Oodle
