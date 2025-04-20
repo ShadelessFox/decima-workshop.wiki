@@ -8,16 +8,16 @@ and type the following command to get started:
 #### Windows
 
 ```bash
-decima --help
+decima-cli.exe --help
 ```
 
 #### Linux
 
 ```bash
-./decima --help
+./bin/decima --help
 ```
 
-This will show the list of available commands.
+This will show the list of available commands. All following examples will assume the usage of Windows.
 
 ### Available commands
 
@@ -43,8 +43,8 @@ For use with the CLI, you can obtain a project in two ways:
 Then you can specify the project using the `-p`/`--project` option in most commands:
 
 ```bash
-decima.bat ... --project "C:\Program Files (x86)\Steam\steamapps\common\Horizon Zero Dawn"
-decima.bat ... --project "64e3402d-132d-48ea-ad2b-b7951ca8a754"
+decima-cli.exe ... --project "C:\Program Files (x86)\Steam\steamapps\common\Horizon Zero Dawn"
+decima-cli.exe ... --project "64e3402d-132d-48ea-ad2b-b7951ca8a754"
 ```
 
 ### Repacking
@@ -52,7 +52,7 @@ decima.bat ... --project "64e3402d-132d-48ea-ad2b-b7951ca8a754"
 #### Usage
 
 ```bash
-decima.bat repack [options] <path to archive to repack> <path to files to add>
+decima-cli.exe repack [options] <path to archive to repack> <path to files to add>
 ```
 
 #### Options
@@ -70,7 +70,7 @@ decima.bat repack [options] <path to archive to repack> <path to files to add>
 Use the following command to get a complete overview of each option:
 
 ```bash
-decima.bat repack
+decima-cli.exe repack
 ```
 
 #### Example
@@ -97,7 +97,7 @@ You will need to prepare a folder with the hierarchical structure of files that 
 When everything is ready, you can execute the following command in the terminal:
 
 ```bash
-decima.bat repack --backup --project <project> path/to/archive.bin <source directory>
+decima-cli.exe repack --backup --project <project> path/to/archive.bin <source directory>
 ```
 
 > [!NOTE]
@@ -118,7 +118,7 @@ decima.bat repack --backup --project <project> path/to/archive.bin <source direc
 #### Usage
 
 ```bash
-decima.bat get-oodle get-oodle [options] <path to Commit.gitdeps.xml>
+decima-cli.exe get-oodle get-oodle [options] <path to Commit.gitdeps.xml>
 ```
 
 #### Options
