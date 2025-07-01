@@ -13,6 +13,7 @@
 - [Command-line interface](CLI)
     - [Repacking](CLI#repacking)
     - [Localization](CLI#localizing-the-game)
+    - [Get Oodle](CLI#getting-oodle)
 
 ### Technical Information
 
