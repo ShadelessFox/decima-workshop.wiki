@@ -12,16 +12,18 @@ dialog:
 
 Don't worry, you will understand the purpose of each field in a moment.
 
-|Field|Description|
-|-----|-----------|
-|Project &rArr; Name|Name of the project presented in the navigator|
-|Project &rArr; Type|Which game this project is working with|
-|Game &rArr; Executable file|Path to the game's binary executable.<br>For most games, it's the only <kbd>.exe</kbd> file located in the game's root folder|
-|Game &rArr; Data directory|Path to the game's archives folder.<br>For most games, it's a folder in the game's root folder that contains a bunch of <kbd>.bin</kbd> files|
-|Game &rArr; Compressor library|Path to the compressor library used for compressing/decompressing game data.<br>For most games, it's a file in the game's root folder called <kbd>oo2core_XXX.dll</kbd> [[1]](#Footnotes)|
+| Field                       |Description|
+|-----------------------------|-----------|
+| Project &rArr; Name         |Name of the project presented in the navigator|
+| Project &rArr; Type         |Which game this project is working with|
+| Game &rArr; Executable file |Path to the game's binary executable.<br>For most games, it's the only <kbd>.exe</kbd> file located in the game's root folder|
+| Game &rArr; Data directory  |Path to the game's archives folder.<br>For most games, it's a folder in the game's root folder that contains a bunch of <kbd>.bin</kbd> files|
+| Game &rArr; Oodle library   |Path to the compressor library used for compressing/decompressing game data.<br>For most games, it's a file in the game's root folder called <kbd>oo2core_XXX.dll</kbd>|
 
-#### Footnotes
-1. You can only use `.dll` files on Windows. Most games on Decima was never released for other OSes but Windows, so you will need to find a version of the library that was _specifically_ compiled for that OS. For Linux, you'll need a `.so` file, and `.dylib` for macOS.
+> [!NOTE]
+> When running Decima Workshop on Linux or macOS, you'll either have to rely on software emulations tools like Wine or
+> Parallels, or obtain the Oodle library for your platform. Fortunately, this process can somewhat be done by the tool
+> itself; for more information, please refer to https://github.com/ShadelessFox/decima/wiki/CLI#getting-oodle
 
 Once you have filled in all the required fields, press the <kbd>OK</kbd> button to continue. On the left, you will
 see the project you can double-click on to expand and explore its files.
