@@ -1,5 +1,6 @@
 | Game                               | Format                                                   |
 |------------------------------------|----------------------------------------------------------|
+| Killzone HD                        | [Core 1.79 PSX3](#core-179-psx3)                         |
 | Killzone 2                         | [RTTIBin 1.58](#rttibin-158)                             |
 | Killzone 3, Until Dawn Beta        | [RTTIBin 1.73](#rttibin-173)                             |
 | Killzone: Mercenary                | [RTTIBin 2.07](#rttibin-207)                             |
@@ -9,6 +10,87 @@
 
 > [!NOTE]
 > All templates are listed in a format compatible with [010 Editor](https://www.sweetscape.com/010editor/).
+
+### Core 1.79 PSX3
+
+```cpp
+void Align(uint inGranularity) {
+    local uint Size = -FTell() & (inGranularity - 1);
+    if (Size)
+        ubyte Pad[Size] <style=sData, hidden=true>;
+};
+
+typedef enum <uint8> {
+    Unk01 = 0x1,
+    HasStream = 0x4
+} CoreFlags;
+
+BigEndian();
+byte Magic[16]; Assert(Magic == "Core<1.79><PSX3>");
+CoreFlags Flags <edit=flags>;
+Align(4);
+
+struct {
+    uint Size;
+    uint NumStrings;
+    struct {
+        uint Length;
+        if (Length)
+            char Data[Length];
+        Align(4);
+    } Strings[NumStrings] <read=(exists(Data) ? Data : "<empty>"), optimize=false>;
+
+    Align(16);
+    Assert(startof(Size) + sizeof(Size) + Size == FTell());
+} Strings;
+
+struct {
+    while (true) {
+        uint Size <hidden=true>;
+        if (Size == -1)
+            break;
+
+        struct {
+            uint NameIndex;
+            uint NumObjects;
+            uint Unk0C;
+            uint NumAttributes;
+
+            struct {
+                uint Index;
+                char Type[4];
+                uint Unk08 <format=hex>;
+                uint Unk0C <format=hex>;
+            } Attributes[NumAttributes] <style=sSection1Accent, read=Str("[%d] %s", this.Index, this.Type)>;
+
+            uint Unk; Assert(Unk);
+            uint ExtendedHeader;
+            struct {
+                uint Size;
+                uint Unk04;
+                GUID Uuid;
+                if (ExtendedHeader) {
+                    uint Alignment;
+                    uint Unk1C; Assert(Unk1C == 0);
+                }
+            } Headers[NumObjects] <style=sSection3, optimize=false>;
+
+            Align(16);
+            Assert(startof(Size) + sizeof(Size) + Size == FTell());
+
+            struct {
+                for (local int i = 0; i < NumObjects; i++) {
+                    struct {
+                        ubyte Data[Headers[i].Size];
+                    } Objects;
+                }
+            } Objects <style=sDataAccent>;
+        } Group <read=(Strings.Strings[NameIndex].Data)>;
+    }
+} Groups;
+
+Assert(FEof());
+```
 
 ### RTTIBin 1.58
 
