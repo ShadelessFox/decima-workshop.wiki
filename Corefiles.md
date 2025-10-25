@@ -28,8 +28,8 @@ typedef enum <uint8> {
 BigEndian();
 byte Magic[16]; Assert(Magic == "Core<1.79><PSX3>");
 CoreFlags Flags <edit=flags>;
-Align(4);
 
+Align(4);
 struct {
     uint Size;
     uint NumStrings;
@@ -40,51 +40,58 @@ struct {
         Align(4);
     } Strings[NumStrings] <read=(exists(Data) ? Data : "<empty>"), optimize=false>;
 
-    Align(16);
+    ubyte Padding[Size - (FTell() - startof(Size)) + sizeof(Size)] <style=sSection4>;
     Assert(startof(Size) + sizeof(Size) + Size == FTell());
 } Strings;
 
 struct {
     while (true) {
+        Align(4);
         uint Size <hidden=true>;
         if (Size == -1)
             break;
 
         struct {
-            uint NameIndex;
+            uint NameIndex <read=Str("%d (%s)", this, Strings.Strings[this].Data)>;
             uint NumObjects;
-            uint Unk0C;
-            uint NumAttributes;
 
             struct {
-                uint Index;
-                char Type[4];
-                uint Unk08 <format=hex>;
-                uint Unk0C <format=hex>;
-            } Attributes[NumAttributes] <style=sSection1Accent, read=Str("[%d] %s", this.Index, this.Type)>;
-
-            uint Unk; Assert(Unk);
-            uint ExtendedHeader;
-            struct {
-                uint Size;
-                uint Unk04;
-                GUID Uuid;
-                if (ExtendedHeader) {
-                    uint Alignment;
-                    uint Unk1C; Assert(Unk1C == 0);
-                }
-            } Headers[NumObjects] <style=sSection3, optimize=false>;
-
-            Align(16);
-            Assert(startof(Size) + sizeof(Size) + Size == FTell());
+                uint Unk0C;
+                uint NumAttributes;
+                struct {
+                    uint Name <read=Str("%d (%s)", this, Strings.Strings[this].Data)>;
+                    char Type[4];
+                    uint Unk08 <format=hex>;
+                    int Offset;
+                } Attributes[NumAttributes] <style=sSection1Accent, read=Str("[%s] %s", this.Type, Strings.Strings[this.Name].Data)>;
+            } AttributeTable;
 
             struct {
-                for (local int i = 0; i < NumObjects; i++) {
+                uint HeaderUnk1;
+                uint HeaderUnk2;
+
+                struct {
+                    uint ObjectSize;
+                    uint Unk04;
+                    if (HeaderUnk1)
+                        GUID ObjectUuid;
+                    if (HeaderUnk2) {
+                        uint Unk08;
+                        uint Unk0C; Assert(!Unk0C);
+                    }
+                } Headers[NumObjects] <style=sSection3, optimize=false>;
+            } HeaderTable;
+
+            ubyte Padding[Size - (FTell() - startof(Size)) + sizeof(Size)] <style=sSection4>;
+            Assert(startof(Size) + sizeof(Size) + Size == FTell(), Str("Header expected to be %d, read %d, ended up at %d", Size, FTell() - startof(Size) - sizeof(Size), FTell()));
+            
+            struct {
+                for (local uquad i = 0; i < NumObjects; i++) {
                     struct {
-                        ubyte Data[Headers[i].Size];
-                    } Objects;
+                        ubyte Data[HeaderTable.Headers[i].ObjectSize];
+                    } Object;
                 }
-            } Objects <style=sDataAccent>;
+            } ObjectTable;
         } Group <read=(Strings.Strings[NameIndex].Data)>;
     }
 } Groups;
