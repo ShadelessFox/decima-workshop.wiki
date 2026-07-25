@@ -8,7 +8,7 @@ and type the following command to get started:
 #### Windows
 
 ```bash
-decima-cli.exe --help
+decima-cli --help
 ```
 
 #### Linux
@@ -16,6 +16,10 @@ decima-cli.exe --help
 ```bash
 ./bin/decima --help
 ```
+
+> [!IMPORTANT]
+> This guide from now on will use `decima-cli` in all examples. If you're on Linux, substitute
+> `decima-cli` with `/bin/decima`.
 
 This will show the list of available commands. All following examples will assume the usage of Windows.
 
@@ -43,8 +47,8 @@ For use with the CLI, you can obtain a project in two ways:
 Then you can specify the project using the `-p`/`--project` option in most commands:
 
 ```bash
-decima-cli.exe ... --project "C:\Program Files (x86)\Steam\steamapps\common\Horizon Zero Dawn"
-decima-cli.exe ... --project "64e3402d-132d-48ea-ad2b-b7951ca8a754"
+decima-cli ... --project "C:\Program Files (x86)\Steam\steamapps\common\Horizon Zero Dawn"
+decima-cli ... --project "64e3402d-132d-48ea-ad2b-b7951ca8a754"
 ```
 
 ### Repacking
@@ -52,7 +56,7 @@ decima-cli.exe ... --project "64e3402d-132d-48ea-ad2b-b7951ca8a754"
 #### Usage
 
 ```bash
-decima-cli.exe repack [options] <path to archive to repack> <path to files to add>
+decima-cli repack [options] <path to archive to repack> <path to files to add>
 ```
 
 #### Options
@@ -70,7 +74,7 @@ decima-cli.exe repack [options] <path to archive to repack> <path to files to ad
 Use the following command to get a complete overview of each option:
 
 ```bash
-decima-cli.exe repack
+decima-cli repack
 ```
 
 #### Example
@@ -97,11 +101,12 @@ You will need to prepare a folder with the hierarchical structure of files that 
 When everything is ready, you can execute the following command in the terminal:
 
 ```bash
-decima-cli.exe repack --backup --project <project> path/to/archive.bin <source directory>
+decima-cli repack --backup --project <project> path/to/archive.bin <source directory>
 ```
 
 > [!NOTE]
-> It's always recommended to repack the "patch" archive because of how the game loads resources.
+> It's always recommended to repack the "patch" archive since it's loaded last, guaranteeing
+> that your modifications will take priority over game files.
 >
 > - For **Death Stranding**, it's `<game directory>/data/59b95a781c9170b0d13773766e27ad90.bin`
 >
@@ -112,14 +117,18 @@ decima-cli.exe repack --backup --project <project> path/to/archive.bin <source d
 
 #### Prerequisites
 
+Both Death Stranding and Horizon Zero Dawn ship with `oo2core_X_win64.dll` library used for compression, but it can
+only be used on Windows.
+
+> [!TIP]
+> If you're on Linux, you can either:
+> - Run Decima Workshop through [wine](https://www.winehq.org/)
+> - Download the library from [the unofficial mirror](https://github.com/WorkingRobot/OodleUE/tree/main/Engine/Source/Programs/Shared/EpicGames.Oodle/Sdk/2.9.10)
+
+If for some reason you don't want to follow the above steps, the last resort is to get the library from the UE repo:
 1. Follow the provided instructions to access the Unreal Engine repository: https://github.com/EpicGames/Signup
 2. Download the following file: https://github.com/EpicGames/UnrealEngine/blob/release/Engine/Build/Commit.gitdeps.xml
-
-#### Usage
-
-```bash
-decima-cli.exe get-oodle get-oodle [options] <path to Commit.gitdeps.xml>
-```
+3. Run  `decima-cli get-oodle get-oodle [options] <path to Commit.gitdeps.xml>`
 
 #### Options
 

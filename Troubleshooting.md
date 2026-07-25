@@ -1,5 +1,10 @@
 ### Decima Workshop won't start
 
+> [!IMPORTANT]
+> This troubleshooting guide covers version before 0.1.26. Any newer versions
+> are not affected and don't require any actions described here. If you experience
+> any other issues, please create [an issue](https://github.com/ShadelessFox/decima-workshop/issues/new).
+
 #### Symptoms
 
 - The console window opens and closes immediately.
