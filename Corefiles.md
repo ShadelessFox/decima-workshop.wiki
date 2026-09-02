@@ -1,7 +1,8 @@
 | Game                               | Format                                                   |
 |------------------------------------|----------------------------------------------------------|
-| Killzone HD                        | [Core 1.79 PSX3](#core-179-psx3)                         |
-| Killzone: Liberation               | [RTTIBin 1.12](#rttibin-112)                             |
+| Killzone                           | [Core&lt;1.77&gt;&lt;PSX2&gt;](#core177psx2) <sup><kbd>incomplete</kbd></sup> |
+| Killzone HD                        | [Core&lt;1.79&gt;&lt;PSX3&gt;](#core179psx3)             |
+| Killzone: Liberation               | [RTTIBin 1.12](#rttibin-112) <sup><kbd>incomplete</kbd></sup> |
 | Killzone 2                         | [RTTIBin 1.58](#rttibin-158)                             |
 | Killzone 3, Until Dawn Beta        | [RTTIBin 1.73](#rttibin-173)                             |
 | Killzone: Mercenary                | [RTTIBin 2.07](#rttibin-207)                             |
@@ -12,7 +13,12 @@
 > [!NOTE]
 > All templates are listed in a format compatible with [010 Editor](https://www.sweetscape.com/010editor/).
 
-### Core 1.79 PSX3
+### Core&lt;1.77&gt;&lt;PSX2&gt;
+
+> [!WARNING]
+> Not documented yet
+
+### Core&lt;1.79&gt;&lt;PSX3&gt;
 
 ```cpp
 void Align(uint inGranularity) {
