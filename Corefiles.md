@@ -1,10 +1,11 @@
 | Game                               | Format                                                   |
 |------------------------------------|----------------------------------------------------------|
 | Killzone HD                        | [Core 1.79 PSX3](#core-179-psx3)                         |
+| Killzone: Liberation               | [RTTIBin 1.12](#rttibin-112)                             |
 | Killzone 2                         | [RTTIBin 1.58](#rttibin-158)                             |
 | Killzone 3, Until Dawn Beta        | [RTTIBin 1.73](#rttibin-173)                             |
 | Killzone: Mercenary                | [RTTIBin 2.07](#rttibin-207)                             |
-| Killzone: Shadow Fall, Until Dawn  | [RTTIBin 2.12](#rttibin-212) [＊](#compressed-core-files) |
+| Killzone Shadow Fall, Until Dawn   | [RTTIBin 2.12](#rttibin-212) [＊](#compressed-core-files) |
 | RIGS: Mechanized Combat League     | [RTTIBin 2.19](#rttibin-219) [＊](#compressed-core-files) |
 | Horizon Zero Dawn, Death Stranding | [RTTIBinaryVersion 2](#rttibinaryversion-2)              |
 
@@ -98,6 +99,11 @@ struct {
 
 Assert(FEof());
 ```
+
+### RTTIBin 1.12
+
+> [!WARNING]
+> Not documented yet
 
 ### RTTIBin 1.58
 
