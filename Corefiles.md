@@ -23,85 +23,136 @@
 ```cpp
 void Align(uint inGranularity) {
     local uint Size = -FTell() & (inGranularity - 1);
-    if (Size)
-        ubyte Pad[Size] <style=sData, hidden=true>;
+    if (Size) {
+        struct (uint Size) {
+            ubyte Bytes[Size];
+        } Padding(Size) <style=sMarker, hidden=true>;
+    }
 };
 
 typedef enum <uint8> {
-    Unk01 = 0x1,
-    HasStream = 0x4
-} CoreFlags;
+    CoreFlag_HasInlineTextureData = 0x1,
+    CoreFlag_HasStream = 0x4
+} CoreFlag;
 
-BigEndian();
-byte Magic[16]; Assert(Magic == "Core<1.79><PSX3>");
-CoreFlags Flags <edit=flags>;
-
-Align(4);
-struct {
+typedef struct {
     uint Size;
-    uint NumStrings;
+    local uquad End = startof(Size) + sizeof(Size) + Size;
+
+    uint Count;
     struct {
+        Align(4);
         uint Length;
         if (Length)
             char Data[Length];
-        Align(4);
-    } Strings[NumStrings] <read=(exists(Data) ? Data : "<empty>"), optimize=false>;
+    } Strings[Count] <read=(exists(Data) ? Data : "<empty>"), optimize=false>;
 
-    ubyte Padding[Size - (FTell() - startof(Size)) + sizeof(Size)] <style=sSection4>;
-    Assert(startof(Size) + sizeof(Size) + Size == FTell());
-} Strings;
+    if (FTell() < End)
+        ubyte Padding[End - FTell()] <style=sSection4>;
+    Assert(End == FTell());
+} StringTable;
 
-struct {
+typedef struct {
     while (true) {
         Align(4);
-        uint Size <hidden=true>;
-        if (Size == -1)
+    
+        if (ReadInt() == -1) // HeaderSize and EndMarker
             break;
 
         struct {
-            uint NameIndex <read=Str("%d (%s)", this, Strings.Strings[this].Data)>;
+            uint HeaderSize;
+            uint Name <read=Str("%d (%s)", this, Strings.Strings[this].Data)>;
             uint NumObjects;
-
-            struct {
-                uint Unk0C;
-                uint NumAttributes;
-                struct {
-                    uint Name <read=Str("%d (%s)", this, Strings.Strings[this].Data)>;
-                    char Type[4];
-                    uint Unk08 <format=hex>;
-                    int Offset;
-                } Attributes[NumAttributes] <style=sSection1Accent, read=Str("[%s] %s", this.Type, Strings.Strings[this.Name].Data)>;
-            } AttributeTable;
-
-            struct {
-                uint HeaderUnk1;
-                uint HeaderUnk2;
-
-                struct {
-                    uint ObjectSize;
-                    uint Unk04;
-                    if (HeaderUnk1)
-                        GUID ObjectUuid;
-                    if (HeaderUnk2) {
-                        uint Unk08;
-                        uint Unk0C; Assert(!Unk0C);
-                    }
-                } Headers[NumObjects] <style=sSection3, optimize=false>;
-            } HeaderTable;
-
-            ubyte Padding[Size - (FTell() - startof(Size)) + sizeof(Size)] <style=sSection4>;
-            Assert(startof(Size) + sizeof(Size) + Size == FTell(), Str("Header expected to be %d, read %d, ended up at %d", Size, FTell() - startof(Size) - sizeof(Size), FTell()));
             
+            typedef enum <uint> {
+                AttrFlag_Array  = 0x00000080,
+                AttrFlag_Ref    = 0x00008000,
+                AttrFlag_CPtr   = 0x00800000,
+                AttrFlag_Struct = 0x80000000,
+            } AttrFlag;
+
+            typedef struct {
+                uint Name <read=Str("%d (%s)", this, Strings.Strings[this].Data)>;
+
+                struct {
+                    uint TypeAndFlags <format=hex, hidden=true>;
+                    local uint     Type  <format=hex> = TypeAndFlags & 0x7f7f7f7f;
+                    local AttrFlag Flags <format=hex> = TypeAndFlags & 0x80808080;
+                } TypeAndFlags;
+                
+                struct {
+                    local int SizeAndAlignment <format=hex, hidden=true> = ReadInt();
+                    uint Alignment : 4;  // 1, 2, 4, or 8 bytes; otherwise defaults to 4.
+                    uint Size      : 28; // Byte size.
+                } SizeAndAlignment <read=(SizeAndAlignment == -1 ? "string-backed sentinel" : Str("alignment = %d, size = %d", Alignment, Size))>;
+
+                int Offset;
+            } Attr <read=Str("%c%c%c%c %s (%s)", TypeAndFlags.Type >> 24, TypeAndFlags.Type >> 16, TypeAndFlags.Type >> 8, TypeAndFlags.Type, Strings.Strings[this.Name].Data, EnumToString(TypeAndFlags.Flags))>;
+
+            struct {
+                uint NumDynamicCountSlots;
+                uint NumAttributes;
+                Attr Attributes[NumAttributes] <style=sSection1Accent, optimize=false>;
+            } Attributes;
+
+            uint HasObjectUuids;
+            uint HasStreamingInfo;
+
+            local uquad LocalHeaderOffset = FTell();
+            local uquad LocalDataOffset   = startof(HeaderSize) + sizeof(HeaderSize) + HeaderSize;
+
             struct {
                 for (local uquad i = 0; i < NumObjects; i++) {
                     struct {
-                        ubyte Data[HeaderTable.Headers[i].ObjectSize];
-                    } Object;
+                        FSeek(LocalHeaderOffset);
+                        uint ObjectSize;
+                        uint ObjectId; // Key in the load's object-ID map; used by internal Ref tokens.
+                        if (HasObjectUuids)
+                            GUID ObjectUuid;
+                        if (HasStreamingInfo) {
+                            uint StreamOffset; // Byte offset in the companion .CoreStream file.
+                            uint StreamSize;   // Byte length; zero means no registered payload.
+                        }
+
+                        FSeek(LocalDataOffset);
+                        local uquad ObjectStart = FTell();
+                        local uquad ObjectEnd   = ObjectStart + ObjectSize;
+
+                        switch (Strings.Strings[Name].Data) {
+                            case "Texture":
+                                RTTI_Texture Data;
+                                break;
+                            default:
+                                ubyte Data[ObjectSize];
+                                break;
+                        }
+
+                        LocalHeaderOffset += 8;
+                        LocalHeaderOffset += HasObjectUuids ? 16 : 0;
+                        LocalHeaderOffset += HasStreamingInfo ? 8 : 0;
+
+                        Assert(FTell() <= ObjectEnd, "Object data exceeds its declared size");
+                        Align(16);
+                        Assert(FTell() == ObjectEnd, Str("%d != %d", FTell(), ObjectEnd));
+                        LocalDataOffset = ObjectEnd;
+                    } Object <read=Str("%d bytes", ObjectSize)>;
                 }
-            } ObjectTable;
-        } Group <read=(Strings.Strings[NameIndex].Data)>;
+            } Objects;
+
+            FSeek(LocalDataOffset);
+        } Group <read=Str("%s (%d)", Strings.Strings[Name].Data, this.NumObjects)>;
     }
-} Groups;
+
+    uint EndMarker <hidden=true>; Assert(EndMarker == -1);
+} GroupTable;
+
+BigEndian();
+byte Magic[16]; Assert(Magic == "Core<1.79><PSX3>");
+CoreFlag Flags <edit=flags>;
+
+Align(4);
+StringTable Strings;
+GroupTable Groups;
 
 Assert(FEof());
 ```
