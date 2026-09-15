@@ -65,10 +65,10 @@ typedef struct {
             uint NumObjects;
             
             typedef enum <uint> {
-                AttrFlag_Array  = 0x00000080,
+                AttrFlag_Struct = 0x00000080,
                 AttrFlag_Ref    = 0x00008000,
                 AttrFlag_CPtr   = 0x00800000,
-                AttrFlag_Struct = 0x80000000,
+                AttrFlag_Array  = 0x80000000,
             } AttrFlag;
 
             typedef struct {
